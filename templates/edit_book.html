@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/static/edit.css">
+    <title>Edytuj książkę</title>
+</head>
+<body>
+
+<div class="edit-page">
+
+    <div class="edit-card">
+
+        <h1>Edytuj książkę</h1>
+
+        <form id="editForm">
+
+            <div class="grid">
+                <input type="text" id="title" value="{{ book[1] }}" placeholder="Tytuł">
+                <input type="text" id="author" value="{{ book[2] }}" placeholder="Autor">
+
+                <select id="category">
+                    <option value="Fantasy" {% if book[5] == "Fantasy" %}selected{% endif %}>Fantasy</option>
+                    <option value="Drama" {% if book[5] == "Drama" %}selected{% endif %}>Dramat</option>
+                    <option value="Horror" {% if book[5] == "Horror" %}selected{% endif %}>Horror</option>
+                    <option value="Romance" {% if book[5] == "Romance" %}selected{% endif %}>Romans</option>
+                    <option value="Sci-Fi" {% if book[5] == "Sci-Fi" %}selected{% endif %}>Science fiction</option>
+                    <option value="Detective" {% if book[5] == "Detective" %}selected{% endif %}>Kryminał</option>
+                    <option value="Biography" {% if book[5] == "Biography" %}selected{% endif %}>Biografia</option>
+                </select>
+
+                <input type="number" id="year" value="{{ book[6] }}" placeholder="Rok">
+            </div>
+
+            <textarea id="description" placeholder="Opis">{{ book[3] }}</textarea>
+
+            <button type="submit">Zapisz zmiany</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+document
+.getElementById('editForm')
+.addEventListener('submit', function(e){
+
+    e.preventDefault();
+
+    fetch('/api/books/{{ book[0] }}', {
+
+        method: 'PUT',
+
+        headers: {
+            'Content-Type': 'application/json'
+        },
+
+        body: JSON.stringify({
+
+            title: document.getElementById('title').value,
+
+            author: document.getElementById('author').value,
+
+            category: document.getElementById('category').value,
+
+            year: document.getElementById('year').value,
+
+            description:
+                document.getElementById('description').value
+
+        })
+
+    })
+    .then(() => {
+        window.location.href =
+            "/book/{{ book[0] }}";
+    });
+
+});
+
+</script>
+
+</body>
+</html>

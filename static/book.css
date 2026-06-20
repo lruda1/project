@@ -1,0 +1,151 @@
+body {
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+
+    background: 
+        linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+        url("/static/images/black-wallpaper-with-black-drops_659426-13.avif");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    margin: 0;
+    padding: 50px 20px;
+
+    display: flex;
+    justify-content: center;
+    color: white;
+}
+
+/* 🔲 головний контейнер */
+.book-container {
+    max-width: 700px;
+    width: 100%;
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    margin-top: 40px;
+    animation: fadeIn 0.4s ease;
+}
+
+/* 📌 заголовок */
+h1 {
+    font-size: 2.5rem;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #F59E0B;
+    padding-bottom: 15px;
+}
+
+
+
+.image-wrapper {
+    display: flex;
+    justify-content: center;
+}
+/* 📸 картинка */
+.book-image {
+    width: 100%;
+    max-width: 280px;
+    border-radius: 12px;
+    display: block;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* 🧑 автор */
+.book-meta {
+    font-size: 1.1rem;
+    color: #7f8c8d;
+    margin-bottom: 20px;
+}
+
+.book-meta b {
+    color: #F59E0B;
+}
+
+/* 📖 опис */
+.book-description {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #444;
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 4px solid #F59E0B;
+}
+
+/* 🔙 кнопка назад */
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 30px;
+    text-decoration: none;
+    color: #F59E0B;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.back-link:hover {
+    transform: translateX(-5px);
+    color: #dd900a;
+}
+
+/* ✨ анімація */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.actions {
+    display: flex;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.edit-btn,
+.delete-btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.edit-btn {
+    background-color: white;
+    border: 2px dashed #ff9100;
+    color: black;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.edit-btn:hover {
+    transform: translateY(-3px);
+    background-color: #fff3e0;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.delete-btn {
+    background-color: rgb(255, 255, 255);
+    border: 2px dashed #e11616;
+    color: rgb(0, 0, 0);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.delete-btn:hover {
+    transform: translateY(-3px);
+    background-color: #ffe5e5;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}

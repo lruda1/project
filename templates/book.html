@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/static/book.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <title>{{ book[1] }}</title>
+</head>
+<body>
+
+    <div class="book-container">
+    
+        <h1>{{ book[1] }}</h1>
+    
+        {% if book[4] %}
+
+        <div class="image-wrapper">
+            <img class="book-image"
+                 src="/static/uploads/{{ book[4] }}"
+                 alt="{{ book[1] }}">
+        {% else %}
+            <p>Brak obrazu</p>
+        {% endif %}
+    </div>
+    
+    <p class="book-meta">
+        <b>Autor:</b> {{ book[2] }}
+    </p>
+    
+    <p class="book-meta">
+        <b>Kategoria:</b> {{ book[5] }}
+    </p>
+    
+    <p class="book-meta">
+        <b>Rok:</b> {{ book[6] }}
+    </p>
+    
+    <div class="book-description">
+        {{ book[3] }}
+    </div>
+            
+    <div class="actions">
+
+        <a href="/edit/{{ book[0] }}" class="edit-btn">
+            <i class="fa-solid fa-pen-to-square"></i>
+            Edytuj
+        </a>
+
+        <button
+            class="delete-btn"
+            data-id="{{ book[0] }}"
+            onclick="deleteBook(this.dataset.id)">
+            
+            <i class="fa-solid fa-trash"></i>
+            Usuń
+        </button>
+
+    </div>
+    
+    <a href="/" class="back-link">
+        ⬅ Powrót
+    </a>
+    
+</div>
+
+<script>
+function deleteBook(id) {
+
+    if (!confirm("Czy na pewno chcesz usunąć tę książkę?")) {
+        return;
+    }
+
+    fetch(`/api/books/${id}`, {
+        method: 'DELETE'
+    })
+    .then(() => {
+        window.location.href = "/";
+    });
+}
+</script>
+
+</body>
+</html>

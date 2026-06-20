@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <title>Aplikacja książek</title>
+</head>
+<body>
+
+<h1>Książki</h1>
+
+<div class="controls">
+
+    <input type="text" id="search" placeholder="Szukaj książek...">
+
+    <select id="categoryFilter">
+        <option value="all">Wszystkie kategorie</option>
+        <option value="Fantasy">Fantasy</option>
+        <option value="Drama">Dramat</option>
+        <option value="Horror">Horror</option>
+        <option value="Romance">Romans</option>
+        <option value="Sci-Fi">Science Fiction</option>
+        <option value="Detective">Kryminał</option>
+        <option value="Biography">Biografia</option>
+    </select>
+
+</div>
+
+<a href="/add" class="add-btn">
+    + Dodaj książkę
+</a>
+
+<div id="books"></div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
