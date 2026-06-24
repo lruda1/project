@@ -7,7 +7,6 @@
 Projekt zespołowy realizowany w ramach przedmiotu:  
 **Wprowadzenie do technologii internetowych**
 
-
 ## Opis projektu
 
 Aplikacja webowa umożliwiająca zarządzanie listą książek.  
